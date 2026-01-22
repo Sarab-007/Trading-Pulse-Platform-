@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState } from 'react'
 import MetaMaskButton from './MetaMaskButton'
+import ThemeToggle from './ThemeToggle'
 
 const Layout = ({ children }) => {
   const location = useLocation()
@@ -15,23 +16,39 @@ const Layout = ({ children }) => {
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+      
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
+      <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
+            
+            {/* Brand */}
             <div className="flex items-center">
               <h1 className="text-2xl font-bold text-pulse-primary">Pulse</h1>
-              <span className="ml-2 text-sm text-gray-500">Market Monitoring Engine</span>
+              <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
+                Market Monitoring Engine
+              </span>
             </div>
-            <MetaMaskButton />
+
+            {/* Actions */}
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              <MetaMaskButton />
+            </div>
+
           </div>
         </div>
       </header>
 
       <div className="flex">
+        
         {/* Sidebar */}
-        <aside className={`${sidebarOpen ? 'w-64' : 'w-16'} bg-white border-r border-gray-200 min-h-[calc(100vh-4rem)] transition-all duration-300`}>
+        <aside
+          className={`${
+            sidebarOpen ? 'w-64' : 'w-16'
+          } bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 min-h-[calc(100vh-4rem)] transition-all duration-300`}
+        >
           <nav className="p-4">
             <ul className="space-y-2">
               {navigation.map((item) => {
@@ -43,7 +60,7 @@ const Layout = ({ children }) => {
                       className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                         isActive
                           ? 'bg-pulse-primary text-white'
-                          : 'text-gray-700 hover:bg-gray-100'
+                          : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                       }`}
                     >
                       <span className="text-xl">{item.icon}</span>
@@ -57,9 +74,10 @@ const Layout = ({ children }) => {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 p-8">
+        <main className="flex-1 p-6 md:p-8 bg-gray-50 dark:bg-gray-900">
           {children}
         </main>
+
       </div>
     </div>
   )
